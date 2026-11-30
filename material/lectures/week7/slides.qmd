@@ -1,6 +1,6 @@
 ---
 title: "Final Lecture (week 7)"
-subtitle: "Online Data Collection & Management (2025/2026)"
+subtitle: "Online Data Collection & Management (2026/2027)"
 author: "Hannes Datta"
 date: "last-modified"
 format: 
@@ -12,109 +12,122 @@ format:
 ---
 
 
-## Welcome to the final lecture in oDCM!
+# Welcome to the final lecture in oDCM!
 
 
-If you haven't done so, please **explore the exam page & example questions** on Canvas (updated!)
+If you haven't done so, please **explore the exam page & example questions** on Canvas!
 
 The __course evaluation__ will (soon) be live at https://app.evalytics.nl. Please voice your opinions!
 
 
-## Agenda
+# Agenda
 
-- Course summary
-- Synthesis using the course workflow
-- From here onwards
-  - Recognizing limitations
-  - Seizing research opportunities
+- What this final lecture is for
+- Course workflow: from opportunity to reusable data
+- Course summary and synthesis
+- Applying the workflow to a new case
+- Final project and data-package checklist
+- Exam blueprint and preparation priorities
 - Course evaluation
-- Exam preparation
 - Remaining questions
 
-## Positioning in the study program
+# Positioning in the study program
 
-![odcm](odcm_positioning.png)
+![Course positioning](odcm_positioning.png)
 
-# Course Summary
+# What this final lecture is for
 
-## The course workflow
+## The course is more than "scraping data" (technically)
 
-Throughout the course, we have worked through six connected questions:
+> How can we make and defend responsible data-collection decisions when the data source and potential legal/ethical, technical and validity constraints are unfamiliar?
+
+Today we will:
+
+- connect the course topics into one workflow;
+- apply that workflow to a new data-collection case;
+- check whether your project is ready for submission; and
+- connect the course material to the exam.
+
+# Course workflow (not linear in practice!)
 
 1. **Why / opportunity:** what research or business problem could web data help address?
 2. **What data is available?** which websites, APIs, or existing datasets could provide it?
-3. **Does it fit?** consider validity, coverage, sampling, timing, and limitations.
+3. **Does it fit?** consider validity, coverage, sample, timing/historical availability, etc.
 4. **How will we collect it?** choose methods, variables, seeds, frequency, and processing.
-5. **Can we collect it responsibly and reliably?** consider feasibility, infrastructure, monitoring, legal and ethical risks.
+5. **Can we collect it responsibly and reliably?** consider tech. feasibility, comp. infrastructure, monitoring, legal and ethical risks.
 6. **What did we collect, and can others use it?** inspect, preprocess, document, archive, and communicate limitations.
-
-The two papers provide the conceptual foundation for this workflow; the tutorials, lectures, and project apply it in practice.
 
 ---
 
-## Lessons learnt #1: Why to use web data?
+# Why use web data?
 
 - Research with web data can be more impactful than non-webdata-based research
-  - Explore novel phenomena & be timely!
-  - Boost ecological value, get closer to what managers use/consumers face!
-  - Facilitate methodological advancement (e.g., text, images, video; e.g., using embeddings)
+  - Explore novel phenomena & be timely
+  - Boost ecological value, get closer to what managers use/consumers face
+  - Facilitate methodological advancement (e.g., text, images, video)
   - Better measurement through richer set of control variables
 - But: challenging!
   - Programming skills to master technical challenges
   - Conceptual thinking to navigate design choices & legal risks
   
-## Lessons learnt #2: Staying in balance
+# Staying in balance
 
-![odcm](methodological_framework.png)
+![Methodological Framework](methodological_framework.png)
 
 __Let's generate a few examples where validity, legal and technical goals conflicted in your projects.__
 
-## Lessons learnt #3: Data Source Selection
+# Selecting and understanding a source
 
 - Important of "broadening horizon" (e.g., assume perspective of various stakeholders, exceed geographical boundaries, use aggregators vs. primary data providers)
 - Consider alternatives to scraping (i.e., avoid defaulting! e.g., APIs, but also ready-made data sets); implications for *understanding and using API documentations* (e.g., picking endpoints, setting parameters, evaluating capabilities, navigating retrieval limits and error codes)
 - Scope the data context (i.e., understand how the data is generated, assess reliability of the data, explore user conversations about the data, etc.); *often relevant for web scraping, as data isn't documented anywhere*
 
-## Lessons learnt #4: Design Challenges (I)
+# Designing the collection
 
 - Hands-on-framework: Extraction, Looping, Timing, Infrastructure (Guyt et al. 2024)
-- Look out for information - especially the "surprising ones!"; make use of tags and attribute-value pairs to locate information
-- Look out for information (e.g., variables to compare to other studies), but also to see *time availability* differences (prompting *live vs. archival data collections*; e.g., due to wrong historical data or inaccurate timestamps)
+- Look out for information 
+  - especially the "surprising ones!"
+  - make use of tags and attribute-value pairs to locate information
+  - consider variables to compare to other studies
+  - assess time availability (*live vs. archival data collections*; e.g., due to wrong historical data or inaccurate timestamps)
 - Spend time mapping your navigation path (e.g., how to get to information most efficiently?)
 - Algorithmic biases present? Can exert control (e.g., through setting filters)?
 
-## Lessons learnt #5: Design Challenges (II)
+# Designing the collection: scale and timing
 
 - Technical feasible sample size: How long does the data collection run? How many units (e.g., products, consumers) can be visited in a set number of hours? How much more "sleeping" can a scraper/API script do to stay below a retrieval limit?
 - How to sample/seed? E.g., popularity-based, convenience based. And... to which population do the seeds generalize?
 - At what frequency to extract the data (e.g., once? multiple times?; cf. live vs. archival data collections)
 - How to process the data on-the-fly? (e.g., first store as JSON (often called `jsonl`), then parse)
 
-## Lessons learnt #6: Design Challenges (III)
+# Collecting responsibly: Legal pillars
 
-- Legal pillars
-  - technical access barrier? (login walls, tokens, captchas, etc.)
-  - intellectual property (IP) (not facts/figures, BUT: investment in structuring data (TDM); knows exceptions for research without opt-out; rightholders can opt out for firms)
-  - ToS/contract (clickwrap, browsewrap, sign-in-wrap; enforceable with clear notice, professional use, scrapers benefited from service)
-  - privacy (GDPR); triggered with any personal data (e.g., identifiers, profile URLs); sensitive data (e.g., biometric, health, financials); requires *lawful basis* (consent, contract, legal obligation, vital interests, public tasks, legitimate interest) --> data minimization, purpose limitation, security
+- technical access barrier? (login walls, tokens, captchas, etc.)
+- intellectual property (IP) (not facts/figures, BUT: investment in structuring data (TDM); knows exceptions for research without opt-out; rightholders can opt out for firms)
+- ToS/contract (clickwrap, browsewrap, sign-in-wrap; enforceable with clear notice, professional use, scrapers benefited from service)
+- privacy (GDPR); triggered with any personal data (e.g., identifiers, profile URLs); sensitive data (e.g., biometric, health, financials); requires *lawful basis* (consent, contract, legal obligation, vital interests, public tasks, legitimate interest) --> data minimization, purpose limitation, security
   
-## Lessons learnt #7: Design Challenges (IV)
+# Legal cases: what do they teach us?
 
-- Lessons learnt from cases
-  - hiQ vs. LinkedIn: *not* hacking, but break of contract (ToS) (clickwrap)
-  - Clearview AI (face recognition software, triggered privacy but did not have lawful basis); public availability does not overwrite privacy regulation
-  - Ryanair vs. PR Aviation: ToS, database right; database right did not apply, but ToS inforceable even with browsewrap
-- How to mitigate legal risks?
-  - Scientific purpose, and run by research institution?
-  - Scale and scope? (all data vs. small sample? running time)
-  - Location of data provider and users
-  - "Go" decision from provider? Technical intrusiveness?
-  - Data management & use, commercialization
+- hiQ vs. LinkedIn: *not* hacking, but breach of contract (ToS) (clickwrap)
+- Clearview AI (face recognition software, triggered privacy but did not have lawful basis); public availability does not overwrite privacy regulation
+- Ryanair vs. PR Aviation: ToS, database right; database right did not apply, but ToS enforceable even with browsewrap
 
-## Lessons learnt #8: Extraction
+
+# How to mitigate legal risks?
+  
+> There is no unified scraping law. Assess the access route, contract, IP, privacy, jurisdiction, and intended use separately. The goal is risk minimization, not perfect certainty.
+  
+- Scientific purpose, and run by research institution?
+- Scale and scope? (all data vs. small sample? running time)
+- Location of data provider and users
+- "Go" decision from provider? Technical intrusiveness?
+- Data management & use, commercialization
+
+# Implementing the extraction
 
 - Prototyping is extremely important
-  - `requests` + `beautifulSoup` vs. `selenium` (Chromedriver)
+  - `requests` + `beautifulSoup` vs. `selenium` (chromedriver)
   - extraction methodology (e.g., tags, classes or other attributes, capturing `.get_text()` vs. the values of attributes) + stability of selectors
   - array misalignment (obey the hierarchy of stuff/how it is structured!!!)
   - scheduling (e.g., using `cron`), hiding passwords (e.g. with `.env`)
@@ -123,6 +136,39 @@ __Let's generate a few examples where validity, legal and technical goals confli
 - Start documentation from a readme template
   - Generate plots, descriptive stats
   - Think as a "data supplier" rather than narrowly focusing on *one* (research) question
+
+# LLM/API enrichment in the workflow
+
+- An AI API can enrich collected data through:
+  - textual enrichment (e.g., sentiment analysis or classification),
+  - structured extraction (consistent, machine-generated field)
+- Inspect the API response before integrating generated fields.
+  - Keep the original data and generated fields distinguishable.
+  - Validate a sample of the output and document errors or uncertainty.
+  - Record relevant prompts, models, timestamps, and processing decisions.
+- An LLM used as part of a data workflow is different from an LLM used to assist in coding the project.
+
+# Applying the workflow: Product reviews over time
+
+> A retailer wants to monitor product reviews over time and enrich review text with sentiment, topics, and product-feature labels.
+
+In groups, use the course workflow to identify:
+
+- the opportunity/intended insight;
+- suitable websites, APIs, or existing datasets;
+- the unit of observation, seeds, variables, and collection frequency;
+- technical requirements and likely hurdles;
+- legal, privacy, and ethical risks; and
+- what should be included in the final data package.
+
+# Let's discuss...
+
+1. Why is this data valuable?
+2. Why is the chosen source preferable to alternatives?
+3. What does the source measure well—and what does it not measure?
+4. How would the collection handle dynamic content, pagination, timing, or rate limits?
+5. How would you validate and document the LLM-generated fields?
+6. Which limitations would you communicate to future users?
 
 <!--
 ## Lessons learnt #9: Web Scraping in Retailing
@@ -135,23 +181,19 @@ __Let's generate a few examples where validity, legal and technical goals confli
   - LLMs for web scraping
 -->
 
-# Looking ahead...
-
-## Recognizing Limitations
+# Looking ahead: Recognizing Limitations
 
 - Web data entails modeling challenges - not covered in this course (e.g., self-selection, endogeneity, "messy" data)
 - Web data can't give you all (i.e., it *looks* l ike internal clickstream data, but it is not) 
-- Legal and ethical issues not fully explored
+- Legal and ethical issues in flux (and best dealt with by legal experts in commercial projects)
 
-## Potential Applications
+# Looking ahead: Potential Applications
 
 - Collecting data for Master thesis
   - tell my colleagues you have the skills
   - start now, use later (data collection can take a long time!)
- 
 - PhD and research master students can "invest" into data collections
   - data was crucial to what I study
-
 - Use automation skills (e.g., with OpenAI) in future employment
 
 <!--
@@ -181,48 +223,82 @@ __Let's generate a few examples where validity, legal and technical goals confli
 
 # Practical Arrangements
 
-## Projects & SPA
+# Projects I
 
-- Please hand in as if your data could be shared with others 
-  - Take out any passwords (read in via `.env` instead, but do not share your `.env`!)
-  - Remove any unnecessary files
-  - Want to keep your names on the documentation or anonymize them? Choose.
-  - Don't make statements that are too bold!
- 
-- Re-read the grading rubric
+- Submit a data package that another user could understand and responsibly reuse.
+- Re-read the grading rubric and check:
+  - **Motivation and source choice:** Is the value of the data and the choice of source clear?
+  - **Data extraction plan:** Are seeds, variables, frequency, algorithmic effects, and risks explained?
+  - **Extraction process:** Are the technical choices, hurdles, monitoring, infrastructure, timestamps, and storage documented?
+  - **Preprocessing:** Are cleaning, anonymization, restructuring, and their consequences explained?
+  - **Data inspection:** Are summary statistics, missingness, errors, redundancies, noise, and subpopulations described?
+  
+# Projects II
+
+- Check the package itself:
+  - remove passwords, API keys, sensitive information, and unnecessary files;
+  - use relative paths and meaningful file names;
+  - make the code run in a clear sequence;
+  - distinguish raw, processed, and generated data; and
+  - submit the required directory structure as one organized ZIP file.
+- Make realistic statements about what the data can support.
+
+# SPA
 
 - You will receive __invite to self- and peer assessment__ via email
 
-## Exam
+# Exam
 
 - Organization
-  - When: TBA (check Osiris)
+  - When: 17 December (time, check Osiris)
   - Work max. 2 hours on exam
-  - Main sit and resit in block 2 (the 6 ECTS version has these two exam opportunities, given this course is taught once per academic year; the 3 ECTS version has a main/resit in block 2 and a main/resit in block 3, though without accompanying course work in block 3)
+  - Two exam dates per academic year
 - How?
   - access to TestVision
-  - access to Jupyter Notebook, Chrome (Edge does not have an inspect mode!)
+  - use Jupyter Notebook via Anaconda Navigator, use Chrome for inspecting (Edge does not have an inspect mode!)
 
-## Exam tips
+# Exam at a glance
+
+- 120-minute **open-book** computer exam with internet access.
+- The exam combines closed questions, open written questions, and coding/file-upload tasks.
+- The exam covers six areas:
+  - LG1: using web data for marketing insight;
+  - LG2: selecting and evaluating data sources;
+  - LG3: designing data-collection workflows;
+  - LG4a: coding without LLM assistance;
+  - LG4b: coding with permitted LLM assistance; and
+  - LG5: documenting and archiving collected data.
+- AI is not generally allowed. It is allowed only for questions that explicitly permit it, under the instructions for that question.
+
+# Exam tips
 
 - I make selected resources available on the instruction page
-  - tables/figures from Boegershausen et al. (2022)
-  - tables/figures from Guyt et al. (2024)
+  - tables/figures from Boegershausen et al. (2022) (*not* the entire paper)
+  - tables/figures from Guyt et al. (2024) (*not* the entire paper)
   - all code from tutorials (Jupyter Notebooks)
-  - collective cheatsheet: see [link](https://docs.google.com/document/d/1vb7YizObzCJfFCJXumoy_PDS4sXMI1kpwNRWvN6S97A/edit?usp=sharing), also on Canvas (deadline: TBA).
-  - Internet is available, but external sites and tools (e.g., ChatGPT) may not be used. Tilly/Tilburg.ai is permitted only for selected questions where AI assistance is explicitly allowed. Students' AI use during the exam is tracked and taken into account in grading.
-  - STRICTLY follow the instructions on which sites to access.
+  - collective cheatsheet: see [link](https://docs.google.com/document/d/1vb7YizObzCJfFCJXumoy_PDS4sXMI1kpwNRWvN6S97A/edit?usp=sharing), also on Canvas (deadline: 12 December 2026, max. 30 pages).
+- Internet is available, but AI is allowed only for questions that explicitly permit it. Follow the instructions for each question carefully.
+- STRICTLY follow the instructions on which sites to access.
   
-## Exam technicalities
+# Exam technicalities
 
-- You have access to a "Demo exam" on TestVision.
+- You have access to a "demo exam" on TestVision.
 - Zipping/unzipping, plus... uploading the *correct* files!
-- Need to walk through?
 
-## Exam content
+# Exam content
 
 - all available in dedicated "example questions" document on Canvas
 - expect new websites (for scraping) & investigate tags/attribute-value pairs, new endpoints/parameters of APIs, use of Selenium for clicking/scrolling/...
+
+# Exam preparation: what to do now
+
+- Review the example questions and the course workflow.
+- Practice unfamiliar websites and API responses.
+- Practice coding without AI for questions where assistance is not permitted.
+- For permitted AI-assisted questions, practice writing a clear initial prompt and validating the result.
+- Inspect HTML and JSON before choosing selectors or extracting nested fields.
+- Practice pagination, Selenium interaction, JSON (new-line separated!) output, and file handling.
+- Use the TestVision practice materials and check the final Canvas instructions before the exam.
 
 <!--
 ## Exam tips
@@ -235,10 +311,10 @@ __Let's generate a few examples where validity, legal and technical goals confli
 - Cover "Fields of Gold" (2022), including the web appendix, sample size calculations and legal concerns (+ reason through challenges) + Guyt et al. 2024 (J. of Retailing) 
 -->
 
-## Next steps: Official course evaluation
+# Next steps: Official course evaluation
 
 - Course evaluation has been immensely important to this course
-  - This edition: updated tutorials, added OpenAI (API advanced), refined feedback on coaching support
+  - This edition: updated LLM-assisted coding & tilburg.ai API in API advanced, refined feedback on coaching support for project
   - Last editions: TA support for coaching, new computer setup session, computer lab sessions, developed Journal of Retailing (2024) paper with hands-on guide to scraping, moved exam to campus, built music-to-scrape.org
 - Course evaluation has been critical to my career
   - Without my past evaluations, I wouldn't be teaching to you today
@@ -246,7 +322,7 @@ __Let's generate a few examples where validity, legal and technical goals confli
   - Scores are most important to show importance of this course
 - You will be invited via [Evalytics](https://app.evalytics.nl/)
 
-## Informal feedback
+# Informal feedback
 
 <!--
 - how to ease onboarding?
@@ -254,7 +330,7 @@ __Let's generate a few examples where validity, legal and technical goals confli
 - Feel you've got enough support?
 -->
 
-## Stay in touch!
+# Stay in touch!
 
 - WhatsApp! +31 13 466 8938
 - [LinkedIn](https://www.linkedin.com/in/hannes-datta/)

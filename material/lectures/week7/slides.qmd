@@ -209,8 +209,8 @@ __Let's generate a few examples where validity, legal and technical goals confli
   - tables/figures from Boegershausen et al. (2022)
   - tables/figures from Guyt et al. (2024)
   - all code from tutorials (Jupyter Notebooks)
-  - collective cheatsheet: see [link](https://docs.google.com/document/d/1-Wm94h54ftJ8NDIHAbFoB-O3LeEF4eGlM_xi1delzUs/edit?usp=sharing), also on Canvas (deadline: TBA).
-- Internet is available; but: no use of sites/tools (e.g., ChatGPT), or Tilly.
+  - collective cheatsheet: see [link](https://docs.google.com/document/d/1vb7YizObzCJfFCJXumoy_PDS4sXMI1kpwNRWvN6S97A/edit?usp=sharing), also on Canvas (deadline: TBA).
+  - Internet is available, but external sites and tools (e.g., ChatGPT) may not be used. Tilly/Tilburg.ai is permitted only for selected questions where AI assistance is explicitly allowed. Students' AI use during the exam is tracked and taken into account in grading.
   - STRICTLY follow the instructions on which sites to access.
   
 ## Exam technicalities
